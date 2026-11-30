@@ -86,11 +86,13 @@ main { padding: 2.5rem; min-width: 0; }
    The strip runs from the left edge of the screen (behind the side column) to the
    right edge; the padding keeps the first image just right of the column. */
 .gallery {
+  --gap: 2rem;
   margin: 0 -2.5rem 0 calc(-1 * (var(--side-w) + 2.5rem));
   padding-left: var(--side-w);
   height: calc(100dvh - 5rem);
   display: flex;
   flex-direction: column;
+  gap: var(--gap);
   overflow-x: auto;
   overflow-y: hidden;
   overscroll-behavior-x: contain;
@@ -100,7 +102,7 @@ main { padding: 2.5rem; min-width: 0; }
 .gallery::-webkit-scrollbar { display: none; }
 
 /* top row a bit taller than the bottom one */
-.gallery-row { display: flex; height: 55%; width: max-content; }
+.gallery-row { display: flex; height: 55%; width: max-content; gap: var(--gap); }
 .gallery-row + .gallery-row { height: 45%; }
 
 .gallery img {
