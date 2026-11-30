@@ -18,7 +18,7 @@
 <body>
 <div class="layout">
   <header class="topbar">
-    <a href="/" class="brand"><img src="/logo.png" alt="YHNN"></a>
+    <a href="/" class="brand"><img src="/logo-bird.webp" alt="YHNN"></a>
     <nav class="nav">
       <a href="/" aria-current="page">Work</a>
       <a href="/shop">Shop</a>
@@ -31,32 +31,37 @@
   </header>
 
   <main>
-    <!-- One image per line. Order here = order on the site (left→right). -->
+    <!-- Two rows, one image per line. Order in each row = order on the site (left→right).
+         data-crop="top right bottom left" trims the paper border, in % of each side. -->
     <section class="gallery">
-    <img src="https://ik.imagekit.io/yhnn/Starry%20Kitty.jpg" alt="Illustration 1" loading="lazy">
-    <img src="https://ik.imagekit.io/yhnn/IMG_2223.JPG?updatedAt=1794222348638" alt="cherries" loading="lazy">
-    <img src="https://ik.imagekit.io/yhnn/thefutureisbright.jpg" alt="the future is bright" loading="lazy">
-    <img src="https://ik.imagekit.io/yhnn/Cherry%20Blossoms.jpg" alt="Cherry Blossoms" loading="lazy">
-    <img src="https://ik.imagekit.io/yhnn/Going_Home.png" alt="going home" loading="lazy">
-    <img src="https://ik.imagekit.io/yhnn/change.jpg?updatedAt=1792574349860" alt="Illustration 2" loading="lazy">
-    <img src="https://ik.imagekit.io/yhnn/Untitled_Artwork%2018.jpg?updatedAt=1792574349602" alt="Illustration 3" loading="lazy">
-    <img src="https://ik.imagekit.io/yhnn/Cosmos.jpg?updatedAt=1792574322941" alt="Illustration 4" loading="lazy">
-    <img src="https://ik.imagekit.io/yhnn/donnie%2010.jpg" alt="Illustration 5" loading="lazy">
-    <img src="https://ik.imagekit.io/yhnn/spring12.JPG" alt="Illustration 6" loading="lazy">
-    <img src="https://ik.imagekit.io/yhnn/buni.jpg" alt="Illustration 7" loading="lazy">
-    <img src="https://ik.imagekit.io/yhnn/Riviera_Rough_Paper_Texture_24v1%201.jpg" alt="Illustration 8" loading="lazy">
-    <img src="https://ik.imagekit.io/yhnn/Riviera_Rough_Paper_Texture_24v1%203.jpg" alt="Illustration 9" loading="lazy">
-    <img src="https://ik.imagekit.io/yhnn/Riviera_Rough_Paper_Texture_24v1%2011.jpg" alt="Illustration 10" loading="lazy">
-    <img src="https://ik.imagekit.io/yhnn/IMG_1954.JPG" alt="Illustration 11" loading="lazy">
-    <img src="https://ik.imagekit.io/yhnn/Riviera_Rough_Paper_Texture_24v1%207.jpg?updatedAt=1783421086450" alt="Illustration 12" loading="lazy">
-    <img src="https://ik.imagekit.io/yhnn/Riviera_Rough_Paper_Texture_24v1%201_07Ka7xVpf.jpg" alt="Illustration 13" loading="lazy">
-    <img src="https://ik.imagekit.io/yhnn/Riviera_Rough_Paper_Texture_24v1%2016.jpg" alt="Illustration 14" loading="lazy">
-    <img src="https://ik.imagekit.io/yhnn/Untitled_Artwork%201_T7cyqCmam.jpg" alt="Illustration 15" loading="lazy">
-    <img src="https://ik.imagekit.io/yhnn/Untitled_Artwork%205.jpg" alt="Illustration 16" loading="lazy">
-    <img src="https://ik.imagekit.io/yhnn/rug.jpg" alt="Illustration 17" loading="lazy">
-    <img src="https://ik.imagekit.io/yhnn/Riviera_Rough_Paper_Texture_24v1.jpg" alt="Illustration 18" loading="lazy">
-    <img src="https://ik.imagekit.io/yhnn/Riviera_Rough_Paper_Texture_24v1%2013.jpg" alt="Illustration 19" loading="lazy">
-    <img src="https://ik.imagekit.io/yhnn/Untitled_Artwork%203.jpg" alt="Illustration 20" loading="lazy">
+      <div class="gallery-row">
+        <img src="https://ik.imagekit.io/yhnn/Starry%20Kitty.jpg" alt="Illustration 1" loading="lazy">
+        <img src="https://ik.imagekit.io/yhnn/Cherry%20Blossoms.jpg" alt="Cherry Blossoms" data-crop="5.6 8.9 5.8 8.9" loading="lazy">
+        <img src="https://ik.imagekit.io/yhnn/Riviera_Rough_Paper_Texture_24v1%207.jpg?updatedAt=1783421086450" alt="Illustration 12" data-crop="13.2 8.2 13.2 8.2" loading="lazy">
+        <img src="https://ik.imagekit.io/yhnn/IMG_2223.JPG?updatedAt=1794222348638" alt="cherries" loading="lazy">
+        <img src="https://ik.imagekit.io/yhnn/change.jpg?updatedAt=1792574349860" alt="Illustration 2" data-crop="4.8 6.9 4.6 6.9" loading="lazy">
+        <img src="https://ik.imagekit.io/yhnn/Untitled_Artwork%201_T7cyqCmam.jpg" alt="Illustration 15" data-crop="2.9 3.9 3.1 4.2" loading="lazy">
+        <img src="https://ik.imagekit.io/yhnn/spring12.JPG" alt="Illustration 6" data-crop="4.2 5.9 4.2 6.9" loading="lazy">
+        <img src="https://ik.imagekit.io/yhnn/Riviera_Rough_Paper_Texture_24v1%203.jpg" alt="Illustration 9" data-crop="5 11.2 4.8 11.2" loading="lazy">
+        <img src="https://ik.imagekit.io/yhnn/Riviera_Rough_Paper_Texture_24v1%2011.jpg" alt="Illustration 10" data-crop="2.8 5.9 4.2 4.2" loading="lazy">
+        <img src="https://ik.imagekit.io/yhnn/rug.jpg" alt="Illustration 17" data-crop="3.8 9.4 3.8 9.4" loading="lazy">
+        <img src="https://ik.imagekit.io/yhnn/Riviera_Rough_Paper_Texture_24v1%2013.jpg" alt="Illustration 19" data-crop="12.3 7.2 12.3 7.2" loading="lazy">
+      </div>
+      <div class="gallery-row">
+        <img src="https://ik.imagekit.io/yhnn/Cosmos.jpg?updatedAt=1792574322941" alt="Illustration 4" data-crop="7.3 0 6.7 0" loading="lazy">
+        <img src="https://ik.imagekit.io/yhnn/Riviera_Rough_Paper_Texture_24v1%2016.jpg" alt="Illustration 14" data-crop="6.4 6.8 6 6.4" loading="lazy">
+        <img src="https://ik.imagekit.io/yhnn/Untitled_Artwork%205.jpg" alt="Illustration 16" loading="lazy">
+        <img src="https://ik.imagekit.io/yhnn/Untitled_Artwork%203.jpg" alt="Illustration 20" loading="lazy">
+        <img src="https://ik.imagekit.io/yhnn/thefutureisbright.jpg" alt="the future is bright" loading="lazy">
+        <img src="https://ik.imagekit.io/yhnn/IMG_1954.JPG" alt="Illustration 11" loading="lazy">
+        <img src="https://ik.imagekit.io/yhnn/Going_Home.png" alt="going home" loading="lazy">
+        <img src="https://ik.imagekit.io/yhnn/Untitled_Artwork%2018.jpg?updatedAt=1792574349602" alt="Illustration 3" loading="lazy">
+        <img src="https://ik.imagekit.io/yhnn/buni.jpg" alt="Illustration 7" loading="lazy">
+        <img src="https://ik.imagekit.io/yhnn/donnie%2010.jpg" alt="Illustration 5" loading="lazy">
+        <img src="https://ik.imagekit.io/yhnn/Riviera_Rough_Paper_Texture_24v1.jpg" alt="Illustration 18" data-crop="12.9 6.4 12.9 6.2" loading="lazy">
+        <img src="https://ik.imagekit.io/yhnn/Riviera_Rough_Paper_Texture_24v1%201.jpg" alt="Illustration 8" data-crop="5.8 10.7 6.2 10.7" loading="lazy">
+        <img src="https://ik.imagekit.io/yhnn/Riviera_Rough_Paper_Texture_24v1%201_07Ka7xVpf.jpg" alt="Illustration 13" data-crop="3.8 12.2 4 11.9" loading="lazy">
+      </div>
     </section>
   </main>
   <script src="/gallery.js"></script>

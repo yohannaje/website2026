@@ -1,57 +1,62 @@
-// Packs the gallery into two columns (left→right reading order) and adds a
-// lightbox. The images themselves live in index.html, one per line.
+// Work gallery: two rows (written in index.html) that scroll sideways together.
+// - trims each image's paper border (data-crop="top right bottom left", in %)
+// - mouse wheel scrolls horizontally
+// - shrinks the logo once the gallery has been scrolled
+// - blocks right-click / drag-to-save
 const gallery = document.querySelector(".gallery");
 const images = [...gallery.querySelectorAll("img")];
 
-function pack() {
-  const cols = window.innerWidth <= 640 ? 1 : 2;
-  if (gallery.dataset.cols === String(cols)) return;
-  gallery.dataset.cols = cols;
-  gallery.replaceChildren();
-  gallery.classList.toggle("is-packed", cols > 1);
-  if (cols === 1) return gallery.append(...images);
-  const columns = Array.from({ length: cols }, () => {
-    const col = document.createElement("div");
-    col.className = "gallery-col";
-    gallery.append(col);
-    return col;
-  });
-  images.forEach((img, i) => columns[i % cols].append(img));
-}
-
-pack();
-window.addEventListener("resize", pack);
-
-const box = document.createElement("div");
-box.className = "lightbox";
-box.hidden = true;
-box.innerHTML = `
-  <button class="lb-close" aria-label="Close">×</button>
-  <button class="lb-prev" aria-label="Previous">‹</button>
-  <img alt="">
-  <button class="lb-next" aria-label="Next">›</button>
-  <p class="lb-count"></p>`;
-document.body.append(box);
-
-const big = box.querySelector("img");
-const count = box.querySelector(".lb-count");
-let current = 0;
-
-function show(i) {
-  current = (i + images.length) % images.length;
-  big.src = images[current].src;
-  count.textContent = `${current + 1} / ${images.length}`;
-  box.hidden = false;
-}
-
-images.forEach((img, i) => img.addEventListener("click", () => show(i)));
-box.addEventListener("click", () => (box.hidden = true));
-big.addEventListener("click", (e) => e.stopPropagation());
-box.querySelector(".lb-prev").addEventListener("click", (e) => { e.stopPropagation(); show(current - 1); });
-box.querySelector(".lb-next").addEventListener("click", (e) => { e.stopPropagation(); show(current + 1); });
-window.addEventListener("keydown", (e) => {
-  if (box.hidden) return;
-  if (e.key === "ArrowRight") show(current + 1);
-  if (e.key === "ArrowLeft") show(current - 1);
-  if (e.key === "Escape") box.hidden = true;
+// wrap every image in a frame that hides the cropped border; the frame gets the
+// cropped aspect ratio as soon as the image's real size is known
+images.forEach((img) => {
+  img.draggable = false;
+  const [t = 0, r = 0, b = 0, l = 0] = (img.dataset.crop || "")
+    .split(/\s+/)
+    .filter(Boolean)
+    .map((v) => parseFloat(v) / 100);
+  const frame = document.createElement("span");
+  frame.className = "gallery-item";
+  frame.style.setProperty("--t", t);
+  frame.style.setProperty("--r", r);
+  frame.style.setProperty("--b", b);
+  frame.style.setProperty("--l", l);
+  img.replaceWith(frame);
+  frame.append(img);
+  const size = () => {
+    if (!img.naturalWidth) return;
+    const ar = (img.naturalWidth * (1 - l - r)) / (img.naturalHeight * (1 - t - b));
+    frame.style.aspectRatio = String(ar);
+  };
+  if (img.complete) size();
+  else img.addEventListener("load", size, { once: true });
 });
+
+// vertical wheel → horizontal scroll
+gallery.addEventListener(
+  "wheel",
+  (e) => {
+    if (Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
+    e.preventDefault();
+    gallery.scrollLeft += e.deltaY;
+  },
+  { passive: false }
+);
+
+// shrink the logo to roughly the width of the side-column links once scrolled
+const topbar = document.querySelector(".topbar");
+function measureLinks() {
+  const widths = [...topbar.querySelectorAll(".nav a, .meta a")].map(
+    (a) => a.scrollWidth
+  );
+  topbar.style.setProperty("--brand-compact", `${Math.max(...widths)}px`);
+}
+measureLinks();
+document.fonts?.ready.then(measureLinks);
+gallery.addEventListener(
+  "scroll",
+  () => topbar.classList.toggle("is-compact", gallery.scrollLeft > 24),
+  { passive: true }
+);
+
+gallery.addEventListener("contextmenu", (e) => e.preventDefault());
+gallery.addEventListener("dragstart", (e) => e.preventDefault());
