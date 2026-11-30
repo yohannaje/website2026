@@ -60,3 +60,19 @@ gallery.addEventListener(
 
 gallery.addEventListener("contextmenu", (e) => e.preventDefault());
 gallery.addEventListener("dragstart", (e) => e.preventDefault());
+
+// mobile: one-time "swipe" hint, dismissed as soon as the gallery is scrolled
+const swipeHint = document.querySelector(".swipe-hint");
+if (swipeHint) {
+  if (localStorage.getItem("swipeHintSeen")) {
+    swipeHint.remove();
+  } else {
+    const dismiss = () => {
+      swipeHint.classList.add("is-hidden");
+      localStorage.setItem("swipeHintSeen", "1");
+      setTimeout(() => swipeHint.remove(), 400);
+    };
+    gallery.addEventListener("scroll", dismiss, { once: true, passive: true });
+    gallery.addEventListener("touchmove", dismiss, { once: true, passive: true });
+  }
+}

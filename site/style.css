@@ -193,6 +193,18 @@ main { padding: 2.5rem; min-width: 0; }
 
 .mail:hover { border-bottom-color: var(--text); }
 
+.press { margin-top: 2.5rem; }
+
+.press a {
+  font-family: var(--font-serif-reading);
+  font-size: 1.05rem;
+  text-decoration: none;
+  border-bottom: 1px solid var(--border);
+  transition: border-color 0.15s;
+}
+
+.press a:hover { border-bottom-color: var(--text); }
+
 /* ── Shop: where to find the work ── */
 .stockists {
   max-width: 560px;
@@ -280,4 +292,57 @@ main { padding: 2.5rem; min-width: 0; }
   }
 
   .bio { grid-template-columns: 1fr; gap: 2rem; }
+
+  /* one-time "swipe" hint, dismissed by gallery.js on first scroll/touch */
+  .swipe-hint {
+    position: fixed;
+    left: 50%;
+    bottom: 1.1rem;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.55rem 0.95rem;
+    border-radius: 999px;
+    background: rgba(28, 28, 26, 0.78);
+    color: #fff;
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    pointer-events: none;
+    transform: translateX(-50%);
+    transition: opacity 0.4s ease;
+  }
+
+  .swipe-hint.is-hidden { opacity: 0; }
+
+  .swipe-hint-dot {
+    position: relative;
+    width: 22px;
+    height: 8px;
+  }
+
+  .swipe-hint-dot::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    right: 0;
+    width: 8px;
+    height: 8px;
+    margin-top: -4px;
+    background: currentColor;
+    border-radius: 50%;
+    animation: swipe-hint-move 1.6s ease-in-out infinite;
+  }
+}
+
+@media (min-width: 821px) {
+  .swipe-hint { display: none; }
+}
+
+@keyframes swipe-hint-move {
+  0% { transform: translateX(0); opacity: 0; }
+  15% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { transform: translateX(-18px); opacity: 0; }
 }
