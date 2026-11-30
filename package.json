@@ -3,6 +3,8 @@
   "private": true,
   "scripts": {
     "build": "rm -rf dist && cp -r site dist",
-    "dev": "npx serve site"
+    "dev": "npx serve site",
+    "pinterest:post": "node --env-file=.env scripts/pinterest-post.mjs",
+    "pinterest:post:dry": "node --env-file=.env scripts/pinterest-post.mjs --dry-run"
   }
 }

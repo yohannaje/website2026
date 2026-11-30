@@ -17,3 +17,7 @@ yarn-debug.log*
 
 # env
 .env*
+!.env.example
+
+# pinterest autoposter run state
+scripts/.pinterest-posted.json
