@@ -78,6 +78,15 @@ img { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
 }
 .piece { grid-column: var(--c) / span var(--s); margin-top: var(--m); }
 .piece img { width: 100%; }
+.crop { position: relative; display: block; overflow: hidden; aspect-ratio: 4 / 5; }
+.crop img {
+  position: absolute;
+  max-width: none;
+  width: calc(100% / (1 - var(--l) - var(--r)));
+  height: calc(100% / (1 - var(--t) - var(--b)));
+  left: calc(-100% * var(--l) / (1 - var(--l) - var(--r)));
+  top: calc(-100% * var(--t) / (1 - var(--t) - var(--b)));
+}
 .piece figcaption {
   font-family: var(--serif);
   font-size: 1rem;

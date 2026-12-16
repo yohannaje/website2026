@@ -4,7 +4,7 @@ Portfolio de ilustración de YHNN. HTML + CSS, sin framework ni build.
 
 ```
 site/
-  index.html          Work — collage de obras en mockups + fotos de proceso
+  index.html          Work — collage de tus ilustraciones (las mismas de antes)
   diary.html          Visual diary — fotos de proceso (B&W)
   bio.html            About ES/EN + foto
   shop.html           Link a la tienda Shopify + dónde encontrar la obra
