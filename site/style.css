@@ -74,8 +74,9 @@ img { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
   column-gap: 24px;
   row-gap: 72px;
   align-items: start;
+  grid-auto-flow: row dense;
 }
-.piece { grid-row: var(--r); grid-column: var(--c) / span var(--s); margin-top: var(--m); }
+.piece { grid-column: var(--c) / span var(--s); margin-top: var(--m); }
 .piece img { width: 100%; }
 .crop { position: relative; display: block; overflow: hidden; aspect-ratio: 4 / 5; }
 .crop img {
@@ -102,6 +103,28 @@ img { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
   margin-top: 2px;
 }
 .page-foot { text-align: center; margin-top: 96px; font-family: var(--serif); font-size: 1.1rem; }
+
+/* ── Visual diary: same grid as the shop's /pages/visual-diary ── */
+.yd { max-width: 1320px; margin: 0 auto; padding: 72px 32px 96px; }
+.yd-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  column-gap: 24px;
+  row-gap: 64px;
+  align-items: start;
+  grid-auto-flow: row dense;
+}
+.yd-i img { width: 100%; }
+.yd-i figcaption { font-family: var(--serif); font-style: italic; font-size: 0.9rem; text-align: center; margin-top: 10px; }
+.yd .a { grid-column: 2 / span 3; margin-top: 80px; }
+.yd .b { grid-column: 6 / span 6; }
+.yd .c { grid-column: 1 / span 3; }
+.yd .d { grid-column: 5 / span 4; margin-top: 120px; }
+.yd .e { grid-column: 10 / span 3; margin-top: 40px; }
+.yd .g { grid-column: 2 / span 3; margin-top: 40px; }
+.yd .f { grid-column: 6 / span 3; }
+.yd .i { grid-column: 10 / span 3; margin-top: 100px; }
+.yd .j { grid-column: 5 / span 4; }
 
 /* ── About ── */
 .about {
@@ -201,9 +224,13 @@ img { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
   .collage-page { padding: 40px 16px 64px; }
   .page-head { margin-bottom: 44px; }
   .collage { grid-template-columns: repeat(6, 1fr); column-gap: 12px; row-gap: 44px; }
-  .piece { grid-row: auto; grid-column: 1 / span 6; margin-top: 0; }
+  .piece { grid-column: 1 / span 6; margin-top: 0; }
   .piece:nth-child(3n+2) { grid-column: 2 / span 5; }
   .piece:nth-child(3n) { grid-column: 1 / span 5; }
+  .yd { padding: 40px 16px 64px; }
+  .yd-grid { grid-template-columns: repeat(6, 1fr); row-gap: 40px; column-gap: 12px; }
+  .yd .yd-i { margin-top: 0; grid-column: 1 / span 6; }
+  .yd .a, .yd .c, .yd .e, .yd .g, .yd .i { grid-column: 2 / span 4; }
   .about { grid-template-columns: 1fr; gap: 40px; padding: 40px 20px 72px; }
   .stockists { padding: 40px 20px 72px; }
   .stockists li { flex-direction: column; gap: 0.2rem; }
