@@ -4,17 +4,19 @@ Portfolio de ilustración de YHNN. HTML + CSS, sin framework ni build.
 
 ```
 site/
-  index.html          Work — galería (una imagen por línea)
-  bio.html            Bio ES/EN + foto
-  shop.html           Shop (coming soon, hasta que esté la Shopify)
+  index.html          Work — collage de tus ilustraciones (las mismas de antes)
+  diary.html          Visual diary — fotos de proceso (B&W)
+  bio.html            About ES/EN + foto
+  shop.html           Link a la tienda Shopify + dónde encontrar la obra
   privacy-policy/     Requerida por la app de la API de Pinterest
-  style.css           Todo el estilo
-  gallery.js          Columnas + lightbox (lo único con JS)
+  style.css           Todo el estilo (misma estética que la tienda)
+  protect.js          Bloquea clic derecho / arrastrar imágenes
+  img/                Fotos de proceso
 ```
 
 ## Agregar o reordenar ilustraciones
 
-Editá `site/index.html`: cada `<img>` es una ilustración, en el orden en que aparecen.
+Editá `site/index.html`: cada `<figure class="piece">` es una pieza, en el orden en que aparecen. `--c` es la columna donde empieza (1–12), `--s` cuántas columnas ocupa y `--m` cuánto baja.
 
 ## Ver en local
 
